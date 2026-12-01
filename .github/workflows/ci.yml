@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with warnings as errors
+        run: make CXXFLAGS="-std=c++17 -O2 -Wall -Wextra -Werror"
+
+      - name: Integration tests
+        run: make test
+
+      - name: Integration tests under AddressSanitizer and UBSan
+        run: make test-asan
